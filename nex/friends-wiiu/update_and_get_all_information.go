@@ -6,6 +6,7 @@ import (
 	"github.com/PretendoNetwork/friends/globals"
 	notifications_wiiu "github.com/PretendoNetwork/friends/notifications/wiiu"
 	friends_types "github.com/PretendoNetwork/friends/types"
+	"github.com/PretendoNetwork/friends/utility"
 	nex "github.com/PretendoNetwork/nex-go/v2"
 	"github.com/PretendoNetwork/nex-go/v2/types"
 	friends_wiiu "github.com/PretendoNetwork/nex-protocols-go/v2/friends-wiiu"
@@ -20,6 +21,11 @@ func UpdateAndGetAllInformation(err error, packet nex.PacketInterface, callID ui
 	}
 
 	connection := packet.Sender().(*nex.PRUDPConnection)
+
+	err = utility.ValidateMiiName(nnaInfo.PrincipalBasicInfo.Mii.Name, nnaInfo.PrincipalBasicInfo.Mii.MiiData)
+	if err != nil {
+		return nil, nex.NewError(nex.ResultCodes.FPD.InvalidArgument, "Invalid Mii name")
+	}
 
 	// * Get user information
 	pid := uint32(connection.PID())

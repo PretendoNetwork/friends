@@ -38,7 +38,7 @@ func NintendoCreateAccount(err error, packet nex.PacketInterface, callID uint32,
 	macBytes := mac.Sum(nil)
 	macEncoded := make([]byte, 8)
 	for i := range 8 {
-		macEncoded[i] = PIDHmacCharset[int(macBytes[i]) % len(PIDHmacCharset)]
+		macEncoded[i] = PIDHmacCharset[int(macBytes[i])%len(PIDHmacCharset)]
 	}
 
 	pidHMAC := types.NewString(string(macEncoded))
